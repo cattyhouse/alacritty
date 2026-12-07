@@ -22,6 +22,7 @@ Notable changes to the `alacritty_terminal` crate are documented in its
 - `terminal.extended_key_encoding` option, which reports the modifiers of keys the
     legacy encoding cannot represent (`Shift+Enter`, `Ctrl+Shift+letter`) even when no
     keyboard protocol was negotiated, as is the case behind `tmux`
+- macOS window menu and associated key bindings
 
 ### Fixed
 
