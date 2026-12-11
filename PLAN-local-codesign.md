@@ -81,3 +81,20 @@ codesign --verify --deep --strict /Applications/Alacritty.app   # 退出码 0
   需在那台机器上重新授权一次。切勿删除或重建现有证书，否则又会失效一次。
 - 自签证书不受 Gatekeeper 信任，`spctl` 仍会拒绝；这是分发校验问题，不影响本机 TCC 身份识别。
 - 修改 Bundle ID（如 `org.alacritty`）或改用其他身份签名，DR 随之改变，授权同样不继承。
+
+## 更新（2026-12-11）：换成 20 年有效期的证书
+
+首张证书 `alacritty_local_cert` 有效期只有 365 天（2026-12-11 至 2027-12-11）。
+证书到期后，`codesign` 查找签名身份时会因当前时间不在有效期内而找不到它，
+`make app` 的签名步骤随之失败，只能再次换证并重新授权。
+
+现已改为在 login 钥匙串重新创建 `jst_local_codesign_cert`：
+有效期 7300 天（2026-12-11 至 2046-12-06），SHA-1 指纹
+`05D3BC0182E3690A36CA3D0489901AB417DFFA70`，EKU 为 Code Signing。
+
+实测（同日）：先在临时副本上试签成功，再对 `/Applications/Alacritty.app` 原地重签，
+`codesign --verify --deep --strict` 退出码均为 0，DR 为
+`identifier "org.alacritty" and certificate leaf = H"05d3bc0182e3690a36ca3d0489901ab417dffa70"`。
+`Makefile`、README 与 CHANGELOG 的身份名已同步更新为新证书；
+上文验收标准中的叶哈希 `b0a31dfc...` 为旧证书的历史记录，以本节为准。
+换证使叶哈希改变，切换后需重新勾选一次完全磁盘访问权限，其后不再因到期失效。

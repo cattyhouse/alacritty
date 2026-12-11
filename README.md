@@ -254,6 +254,6 @@ Apple Silicon 单架构。上游构建说明见 `INSTALL.md`。
 
 ### macOS 本地代码签名证书
 
-`make app` 用 login 钥匙串中名为 `alacritty_local_cert` 的自签 Code Signing 证书签名（见 `Makefile`），而不是上游的 ad-hoc 签名。这样重复构建后的 App 仍是同一个 TCC 身份，完全磁盘访问等权限不用每次重设。详见 [`PLAN-local-codesign.md`](PLAN-local-codesign.md)。
+`make app` 用 login 钥匙串中名为 `jst_local_codesign_cert` 的自签 Code Signing 证书签名（见 `Makefile`），而不是上游的 ad-hoc 签名。这样重复构建后的 App 仍是同一个 TCC 身份，完全磁盘访问等权限不用每次重设。详见 [`PLAN-local-codesign.md`](PLAN-local-codesign.md)。该证书有效期 7300 天（至 2046-12-06），避免 1 年期证书到期后 `make app` 找不到签名身份。
 
 该证书需本机事先创建（钥匙串访问 → 证书助理 → 创建证书，类型选 Code Signing），不存在时 `make app` 的签名步骤会失败。切勿删除或重建它：新私钥会使已有授权再次失效，必须重新勾选一次。
