@@ -26,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Window title surviving a state reset
 - `XTMODKEYS` requests switching on kitty keyboard disambiguation, which is no longer
     honored since a multiplexer never forwards the request to the terminal
+- Fix CSI 1 J behavior when cursor is on the 2nd line
 
 ## 0.26.0
 
