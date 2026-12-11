@@ -238,6 +238,7 @@ action = "ResetState"
 | `PLAN-legacy-extended-keys.md` | 未协商协议时 Shift/Ctrl 组合键的消歧义：设计、与 ghostty 对比、tmux 实测 |
 | `PLAN-ime-cursor-position.md` | 输入法候选窗位置方案：根因、实测时间线、未验证项 |
 | `PLAN-mouse-cursor-and-modes.md` | 鼠标形状与终端模式方案：验收标准、实测证据、已知边界 |
+| `PLAN-local-codesign.md` | 本地固定证书签名：让完全磁盘访问等 TCC 权限在重复构建后保留 |
 | `docs/cjk.fix.discuss.md` | 方案演进与评审记录（含一个被否决的动态扩容方案，勿照此实现） |
 | `docs/features.md` | 上游功能文档，本 fork 追加了「从损坏的终端状态恢复」一节 |
 | `testdata/cjk_bucket.txt` | 渲染卡顿复现语料：240 行 × 140 字，3199 个不重复汉字 |
@@ -250,3 +251,9 @@ make app      # 产出 target/release/osx/Alacritty.app
 ```
 
 Apple Silicon 单架构。上游构建说明见 `INSTALL.md`。
+
+### macOS 本地代码签名证书
+
+`make app` 用 login 钥匙串中名为 `alacritty_local_cert` 的自签 Code Signing 证书签名（见 `Makefile`），而不是上游的 ad-hoc 签名。这样重复构建后的 App 仍是同一个 TCC 身份，完全磁盘访问等权限不用每次重设。详见 [`PLAN-local-codesign.md`](PLAN-local-codesign.md)。
+
+该证书需本机事先创建（钥匙串访问 → 证书助理 → 创建证书，类型选 Code Signing），不存在时 `make app` 的签名步骤会失败。切勿删除或重建它：新私钥会使已有授权再次失效，必须重新勾选一次。

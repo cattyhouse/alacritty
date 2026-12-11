@@ -13,6 +13,9 @@ Notable changes to the `alacritty_terminal` crate are documented in its
 ### Packaging
 
 - Fixed `alacritty-escapes(7)` manpage missing from macOS install
+- Sign the macOS app with the local `alacritty_local_cert` certificate so TCC
+    permissions (e.g. Full Disk Access) survive rebuilds instead of being
+    reset by each ad-hoc signature
 - Added the `Open Alacritty here` entry to the right-click context menu for folders on Windows
 
 ### Added
