@@ -39,6 +39,8 @@ Notable changes to the `alacritty_terminal` crate are documented in its
     focus to another application
 - Mouse buttons staying pressed after another application took the focus mid-click, which
     made the next click of the application look like a drag
+- Crash when scrolling in region while looking at scrollback
+- Freezing when searching partially truncated fullwidth characters
 
 ## 0.17.0
 
